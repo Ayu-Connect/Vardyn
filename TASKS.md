@@ -1,5 +1,15 @@
 # Persistent milestone tracker
 
+## Cloudflare Workers deployment — verified
+
+- [x] Supported adapter and Worker/build/preview/deployment commands configured without paid resources.
+- [x] Lint/typecheck, 22 units, Next/Workers builds, 25 local Workers and 17 live browser checks passed. Six viewport captures actually inspected for both runtimes.
+- [x] Owner authenticated Cloudflare; account dashboard confirmed Free quota. Public URL: https://vardyn-labs.ayusrivastava-dev.workers.dev .
+- [x] Three runtime secrets privately configured and deployed. Live API rejected invalid/cross-origin/media-type/oversized requests with400/403/415/413. Both existing tables passed zero-row read checks; no SQL migration or lead insertion executed.
+- [ ] Push deployment configuration to GitHub and update all handoff records with actual outcomes.
+
+Latest owner authorization supersedes earlier blanket no-public-deployment scope for this Cloudflare deployment only; purchasing services remains unauthorized.
+
 ## Current owner scope: spatial experience removed
 
 The latest owner request removes /experience, hand tracking, camera access and all WebGL/Three.js dependencies. The static SVG brand illustration, 17 conventional pages, business demos and Supabase remain. Older spatial/hardware acceptance items are retired historical scope, not work to restore. Removal QA passed; no new performance measurements were made.
@@ -19,8 +29,8 @@ Handoff updated 2026-12-07 after complete spatial removal. Implemented code and 
 
 ## Exact next actions
 
-1. Owner supplies the configuration and acceptance work below. Local launch: npm run dev. Read README.md and QA_REPORT.md first when resuming. No public deployment is authorized.
-2. Live form saving is verified from owner-provided screenshots. Next verify negative database-permission/rate-limit cases and remaining browser/device behavior; do not replace those gates with mocks.
+1. Cloudflare site is live at the URL above. Local launch: npm run dev. Read README.md and QA_REPORT.md first when resuming. CLI deployment is configured; automatic GitHub-connected Workers Builds is documented but not connected.
+2. One earlier live form save was verified from owner screenshots. A new owner-controlled submission on the deployed Cloudflare site remains a follow-up; also verify negative database-permission/rate-limit cases and remaining browser/device behavior. The local ignored .dev.vars contains disabled QA sentinels, not production credentials.
 3. Remeasure current performance before making score claims. Historical pre-removal lab results: mobile score90, LCP3.3s; desktop100, LCP0.7s. INP is unmeasured.
 
 ## External acceptance gates

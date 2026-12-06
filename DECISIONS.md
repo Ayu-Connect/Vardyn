@@ -1,5 +1,7 @@
 # Decisions
 
+- 2026-12-07: Owner authorized Cloudflare Workers Free deployment with the existing Supabase backend. Use supported OpenNext1.20.20 rather than adopting the alternate beta framework. Business pages use read-only static-assets cache/interception; no paid cache products are needed. Public origin is explicit at build and runtime. Strip generated dotenv fallbacks, use private Workers secrets, and guard deployment against origin mismatch. Local conversion QA uses disabled bindings; live browser QA excludes submission tests. No automatic SQL or live lead insertion. GitHub-connected automatic builds remain an optional setup, not an implemented claim.
+
 - 2026-12-07: Latest owner request overrides the original spatial scope. Remove /experience, gesture/webcam controls, WebGL/Three.js/MediaPipe runtime and dependencies completely. Retain the static SVG brand Core and 17 conventional pages. Disable camera permission, remove model/CDN CSP allowances, preserve Supabase and the original master specification. Older spatial decisions below are superseded historical records.
 
 - 2026-12-04: npm because no package manager exists; Node 22 meets Next requirements. Next App Router and React 19 with R3F 9 compatibility checked against official docs (https://nextjs.org/docs/app/getting-started/installation, https://r3f.docs.pmnd.rs/getting-started/introduction).

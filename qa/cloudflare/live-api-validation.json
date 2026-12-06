@@ -1,0 +1,22 @@
+[
+  {
+    "name": "same-origin invalid payload",
+    "status": 400,
+    "expected": 400
+  },
+  {
+    "name": "cross-origin rejected",
+    "status": 403,
+    "expected": 403
+  },
+  {
+    "name": "wrong media type",
+    "status": 415,
+    "expected": 415
+  },
+  {
+    "name": "oversized request",
+    "status": 413,
+    "expected": 413
+  }
+]

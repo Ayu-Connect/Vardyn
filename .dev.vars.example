@@ -1,0 +1,3 @@
+# Optional local Workers-preview overrides. Copy to .dev.vars, never commit values.
+# Do not copy production secrets into this file just to run automated QA.
+NEXTJS_ENV=production

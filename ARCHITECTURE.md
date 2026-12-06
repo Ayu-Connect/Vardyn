@@ -1,5 +1,7 @@
 # Architecture
 
+Production hosting: Cloudflare Workers via OpenNext, with read-only Workers Static Assets caching for build-generated pages and a dynamic /api/leads handler under Node compatibility. Supabase remains the sole lead store. Build-time public origin and runtime origin must match; generated dotenv fallbacks are stripped and privileged values exist only in Workers runtime secrets. No R2, KV, D1 or paid cache service is configured. See docs/deployment.md and QA_REPORT.md for operational commands and actual verification.
+
 Next.js App Router, React, strict TypeScript and an npm lockfile form the application foundation. Server components render business copy, metadata and the 17 commercial/legal routes. Client islands own navigation, discovery, business demonstrations, the approach timeline and the consultation form.
 
 The original product brief remains in `VARDYN_MASTER_SPEC.md`; later owner instructions define the current reduced scope. The brand retains its original architectural Core as a static SVG illustration.

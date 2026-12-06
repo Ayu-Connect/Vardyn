@@ -1,6 +1,30 @@
 # QA report
 
-## Current scope amendment — spatial removal
+## Current Cloudflare deployment verification — 2026-12-07
+
+Live origin: https://vardyn-labs.ayusrivastava-dev.workers.dev . Active version after secrets: 3e6cb682-c670-4303-8367-497376fb8552. Owner authorized Free deployment; dashboard showed100,000 daily Worker requests and no paid upgrade was performed.
+
+| Check | Actual result |
+|---|---|
+| Reproducible install | Complete cross-platform lock regenerated; npm ci --include=optional:828 installed/835 audited; zero vulnerabilities after scoped Terser5.51.3 override |
+| Lint / strict TypeScript | Passed, including final live-test configuration |
+| Units |22/22 across3 files passed |
+| Next and OpenNext builds | Passed with final HTTPS origin;17 product/legal routes retained; native Windows build succeeded despite limited support warning |
+| Deployment dry run | Passed via direct Node wrapper; gzip1,956.24KiB; no paid cache bindings |
+| Origin/deployment guards | Missing/HTTP/trailing-slash build origins rejected; deployment requires matching artifact/config origin and empty local dotenv fallbacks |
+| Credential artifact scan |1,489 generated files checked against existing privileged key/HMAC values: no matches; fallback exports empty |
+| Isolated Workers browser suite |25/25 passed; repeated final-origin run56.0s; production credentials disabled |
+| Live browser suite |17/17 passed in33.2s; live mode excludes conversion submission tests and only browses/exercises demos |
+| Visual review | All six specified homepage sizes actually inspected locally and live; live mobile navigation and form also inspected; evidence in qa/cloudflare/ and qa/cloudflare-live/ |
+| Live API validation | Invalid same-origin body400, cross-origin403, wrong media type415, oversized body413; all rejected before database access |
+| Supabase connectivity | Both existing tables returned200 to zero-row HEAD reads; no personal records read |
+| Secret configuration | Three server-only values uploaded privately through Wrangler stdin; local env unchanged; no credentials in Git or browser assets |
+
+No new lead was inserted or deleted, no migration executed, no concurrent limiter/negative database ACL test performed, and no new Lighthouse, field or capacity result is claimed. Earlier owner screenshots establish a prior successful save, not a new Cloudflare persistence test. Custom-domain setup, verified contacts, legal/retention/follow-up approval, additional browsers/devices and field performance remain follow-ups. Automatic GitHub Workers Builds is documented, not connected.
+
+During setup, npm optional-native pruning broke the unit runner twice; a complete isolated lock plus clean install restored it. A first dry-run attempt lost flags through PowerShell/npm and failed on a nonexistent entry point before publishing; direct Node invocation succeeded. No test was suppressed to obtain passes.
+
+## Prior scope amendment — spatial removal
 
 Owner removed the spatial/gesture/WebGL feature from scope. Prior spatial tests, screenshots and performance results below are historical evidence, not current features. Current route inventory is 17. The original master specification is preserved with the owner override recorded in AGENTS.md.
 

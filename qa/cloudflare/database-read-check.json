@@ -1,0 +1,14 @@
+[
+  {
+    "table": "consultation_leads",
+    "status": 200,
+    "errorCode": null,
+    "rowsRead": 0
+  },
+  {
+    "table": "lead_rate_limits",
+    "status": 200,
+    "errorCode": null,
+    "rowsRead": 0
+  }
+]

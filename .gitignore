@@ -10,3 +10,8 @@ test-results/
 .DS_Store
 .dependency-repair/
 qa/package-lock-before-native-repair.json
+.open-next/
+.wrangler/
+.dev.vars*
+!.dev.vars.example
+cloudflare-env.d.ts

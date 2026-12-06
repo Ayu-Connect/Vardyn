@@ -1,5 +1,6 @@
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
+const artifacts = process.env.E2E_TARGET === "live" ? "qa/cloudflare-live" : process.env.E2E_TARGET === "cloudflare" ? "qa/cloudflare" : "qa/no-spatial";
 const routes = [
   "/",
   "/capabilities",
@@ -41,6 +42,10 @@ test("all required routes have unique metadata, meaningful content and resolving
     expect(
       await page.locator('link[rel="canonical"]').getAttribute("href"),
     ).toContain(route);
+    if (process.env.E2E_EXPECTED_ORIGIN) {
+      const canonical = await page.locator('link[rel="canonical"]').getAttribute("href");
+      expect(new URL(canonical!).origin).toBe(process.env.E2E_EXPECTED_ORIGIN);
+    }
     for (const href of await page
       .locator('a[href^="/"]')
       .evaluateAll((els) => els.map((el) => el.getAttribute("href")!))) {
@@ -148,7 +153,7 @@ test("six responsive viewports and key sections have no horizontal overflow or c
     await page.goto("/");
     await page.evaluate(() => document.fonts.ready);
     await expect(page.locator("h1")).toBeVisible();
-    await page.screenshot({ path: `qa/no-spatial/home-${width}x${height}.png` });
+    await page.screenshot({ path: `${artifacts}/home-${width}x${height}.png` });
     const overflow = await page.evaluate(() => ({
       scroll: document.documentElement.scrollWidth,
       client: document.documentElement.clientWidth,
@@ -171,16 +176,16 @@ test("six responsive viewports and key sections have no horizontal overflow or c
     await page
       .locator(selector)
       .screenshot({
-        path: `qa/no-spatial/mobile-${label}.png`,
+        path: `${artifacts}/mobile-${label}.png`,
         style: ".site-header,.skip-link{visibility:hidden!important}",
       });
   }
   await page.getByRole("button", { name: "Open navigation menu" }).click();
-  await page.screenshot({ path: "qa/no-spatial/mobile-menu.png" });
+  await page.screenshot({ path: `${artifacts}/mobile-menu.png` });
   await page.keyboard.press("Escape");
   for (const path of ["/contact", "/capabilities/engineering"]) {
     await page.goto(path);
-    await page.screenshot({ path: `qa/no-spatial/mobile-${path.split("/").pop()}.png` });
+    await page.screenshot({ path: `${artifacts}/mobile-${path.split("/").pop()}.png` });
     expect(
       await page.evaluate(
         () =>

@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test";
+const artifacts = process.env.E2E_TARGET === "live" ? "qa/cloudflare-live" : process.env.E2E_TARGET === "cloudflare" ? "qa/cloudflare" : "qa/no-spatial";
 test("capture consultation form, desktop narrative for visual review", async ({
   page,
 }) => {
@@ -8,7 +9,7 @@ test("capture consultation form, desktop narrative for visual review", async ({
   await page.goto("/contact");
   await page
     .locator(".discovery-form")
-    .screenshot({ path: "qa/no-spatial/mobile-consultation-form.png", style: isolated });
+    .screenshot({ path: `${artifacts}/mobile-consultation-form.png`, style: isolated });
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/");
   for (const [label, selector] of [
@@ -21,12 +22,12 @@ test("capture consultation form, desktop narrative for visual review", async ({
   ]) {
     await page
       .locator(selector)
-      .screenshot({ path: `qa/no-spatial/desktop-${label}.png`, style: isolated });
+      .screenshot({ path: `${artifacts}/desktop-${label}.png`, style: isolated });
   }
   await page.goto("/contact");
   await page
     .locator(".discovery-form")
-    .screenshot({ path: "qa/no-spatial/desktop-consultation-form.png", style: isolated });
+    .screenshot({ path: `${artifacts}/desktop-consultation-form.png`, style: isolated });
   expect(
     await page.evaluate(
       () =>

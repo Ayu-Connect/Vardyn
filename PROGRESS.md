@@ -1,5 +1,17 @@
 # Progress
 
+## 2026-12-07 — Cloudflare Workers deployed and verified
+
+Owner authorized Cloudflare Workers Free deployment, retaining Supabase. Added OpenNext1.20.20/Wrangler4.171, read-only static-assets caching, explicit account origin, Node compatibility and server-only runtime secrets. No R2/KV/D1/Images or paid resources were created. The account dashboard showed the100,000 daily request quota. Public origin: https://vardyn-labs.ayusrivastava-dev.workers.dev . Initial upload d252de4e-5677-4c28-a67f-4c872ac7f227; active version after private secret binding3e6cb682-c670-4303-8367-497376fb8552.
+
+Build wrapper requires an explicit HTTPS origin, blanks database/HMAC values, strips generated dotenv files and empties OpenNext fallback exports. Deploy guard requires the artifact origin to match Worker config and refuses nonempty dotenv fallbacks. Scanned1,489 generated files after dry run: zero matches for existing privileged key/HMAC values. .env.local remains unchanged. All three server values were sent privately through Wrangler stdin, never copied into source or printed.
+
+The adapter added a moderate Terser advisory; a scoped5.51.3 override resolved the four transitive findings. npm's optional-native metadata pruning recurred: isolated complete lock regeneration followed by npm install still pruned it, so stopped the local servers and used npm ci from the complete lock. Successful clean install:828 installed/835 audited, zero vulnerabilities. Windows and Linux Rolldown binding metadata is retained. Lint, typecheck and22 unit tests passed. Next/OpenNext builds passed on native Windows despite the adapter's support warning. A PowerShell npm argument forwarding attempt failed before publishing; direct Node forwarding made dry run pass (gzip1,956.24KiB). Real deploy then succeeded.
+
+First isolated Workers browser run passed25/25; final production-origin artifact passed25/25 in56.0s. Production read-only suite passed17/17 in33.2s, covering all17 routes, exact canonical origin, metadata/links, demos, navigation, accessibility, security/asset headers and /experience404. Six responsive homepage images were actually inspected for local and live runtimes, plus live mobile menu/form; no observed clipping or broken layout. Evidence: qa/cloudflare/ and qa/cloudflare-live/.
+
+Four deliberately invalid live API checks returned400/403/415/413 before database access. Zero-row HEAD reads of both existing Supabase tables returned200 without reading personal records. No migration, real lead insertion, data deletion, new Lighthouse/field or traffic-capacity measurement occurred. New live successful submission, negative database ACL/limiter tests, legal/content acceptance and custom domain are separate owner follow-ups. CLI deployment is operational; automatic GitHub Workers Builds is documented but not connected. GitHub recording follows.
+
 ## Current change — complete spatial feature removal
 
 Owner explicitly requested removal of the spatial experience. Deleted the route, entry links, camera/gesture/WebGL code and dependencies, obsolete public/legal copy and retired tests. The brand sculpture remains a static SVG in src/components/brand-core.tsx. Camera permission is disabled and model/CDN allowances removed from CSP. Supabase, environment values, migrations and business demonstrations are preserved. Existing uncommitted SQL/setup/verification work is retained. Updated engineering scope prevents later restoration from the original master spec.

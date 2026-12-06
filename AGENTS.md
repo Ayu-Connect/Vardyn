@@ -13,7 +13,7 @@ Current owner scope overrides the original spec: spatial experience, webcam/gest
 - Use PLAN → BUILD → TEST → INSPECT → CRITIQUE → FIX → RETEST. Run lint, typecheck, unit tests and production build; run route/interaction/browser checks and inspect screenshots when available. Record actual results, not assumed passes.
 - Maintain IMPLEMENTATION_PLAN.md, TASKS.md, PROGRESS.md, DECISIONS.md and QA_REPORT.md after milestones. Distinguish implemented, verified and externally blocked work. After approximately three failed repair attempts investigate or document the blocker and continue independent work.
 - Parallel work is authorized by master specification section 25. Assign disjoint files with explicit interfaces and integrate centrally.
-- Do not deploy publicly, buy services, create paid resources or modify unrelated repositories. Owner review, legal review and production configuration are external gates.
+- The owner authorized deployment of this repository to Cloudflare Workers Free, retaining Supabase. Do not buy services, create paid resources, alter unrelated repositories or execute database migrations automatically. Verify the public origin at build and runtime; keep production secrets server-only. Owner legal/content acceptance remains separate from technical deployment.
 
 Commands: npm run dev, npm run lint, npm run typecheck, npm test, npm run build, npm run test:e2e. Use npm and commit its lockfile. See README.md for environment setup.
 
