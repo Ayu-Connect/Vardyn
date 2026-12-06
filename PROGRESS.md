@@ -37,3 +37,9 @@ All six required viewport captures were actually reviewed again, along with cont
 Final Lighthouse12.8.2 results: mobile90/100/100/100, LCP3.3s, TBT180ms, CLS0.001; desktop100/100/100/100, LCP0.7s, TBT0ms, CLS0. Score order is performance/accessibility/best-practices/SEO. Report history is retained. Mobile LCP≤2.5s remains open and field INP is unmeasured; these are not universal performance guarantees.
 
 Implementation and guides are ready for owner review. Remaining gates: live Supabase/RLS/persistence, verified contacts/domain, legal/retention/lead process, physical webcam/touch and additional browser/assistive-technology acceptance, deployed performance and edge controls. No deployment was performed. Current final step is recording the verified snapshot and lockfile in Git, then stopping the preview and marking M10 complete.
+
+## 2026-12-07 — repository handoff
+
+Implementation, package-lock.json, engineering instructions, guides, screenshots and test/performance evidence were committed as a1a0d8a. The staged authored-source whitespace check passed; the original master specification and generated QA artifacts were preserved. No environment secrets or temporary dependency-repair files were staged. The owned production preview was stopped and port3000 was verified to have no listener.
+
+M10 local handoff is complete. M5 physical gesture acceptance and M8 live storage acceptance remain explicitly open, along with the manual/deployment and mobile LCP items in TASKS.md. Resume from those actual gates, not from initial scaffolding. Documentation-only final status recording follows the implementation commit; no application code changed after its successful verification.

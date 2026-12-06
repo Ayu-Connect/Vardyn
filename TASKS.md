@@ -1,6 +1,6 @@
 # Persistent milestone tracker
 
-Updated 2026-12-06. The website is implemented and locally verified after dependency-lock repair and the last performance/camera-control refinements. Implemented code and external acceptance are tracked separately.
+Handoff updated 2026-12-07. The website is implemented and locally verified after dependency-lock repair and the last performance/camera-control refinements. Implemented code and external acceptance are tracked separately.
 
 - [x] M1 Foundation: Next/React/strict TS, npm lockfile, tokens, content, navigation and footer.
 - [x] M2 Corporate website: all 18 required routes with substantive content and resolving navigation.
@@ -11,12 +11,12 @@ Updated 2026-12-06. The website is implemented and locally verified after depend
 - [x] M7 Aegis: distinct identity, four financial views and a human-reviewed invoice simulation.
 - [ ] M8 Live conversion acceptance: seven-step form, validated endpoint, migration/RLS and configuration docs implemented; real Supabase persistence remains unverified without credentials.
 - [x] M9 Local QA: clean install, lint/typecheck/build,34 unit tests and33 browser tests passed; five affected site checks passed again. Six-size visual inspection and actual performance reports recorded. External/manual acceptance and mobile LCP target remain open below.
-- [ ] M10 Final handoff: guides and scorecard created; finalize QA evidence, statuses and Git commit after the final checks.
+- [x] M10 Local handoff: guides, scorecard, QA evidence, tested implementation and lockfile recorded in Git (implementation snapshot a1a0d8a). Owned preview stopped; no public deployment.
 
 ## Exact next actions
 
-1. Record the verified project/lockfile in Git, then finalize M10 status and stop owned preview processes. No public deployment is authorized.
-2. Owner supplies the configuration and acceptance work below. Local launch: npm run dev. Read README.md and QA_REPORT.md first when resuming.
+1. Owner supplies the configuration and acceptance work below. Local launch: npm run dev. Read README.md and QA_REPORT.md first when resuming. No public deployment is authorized.
+2. Verify live Supabase delivery and physical device behavior when the owner provides access; do not replace those gates with mocks.
 3. Profile mobile text render delay and deployed performance: final lab mobile score90, LCP3.3s; desktop100, LCP0.7s. Preserve the honest measurement history. INP is unmeasured.
 
 ## External acceptance gates

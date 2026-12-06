@@ -13,6 +13,6 @@ Primary authority: VARDYN_MASTER_SPEC.md. Start date: 2026-12-04. Local implemen
 | M7 Aegis | Distinct page, financial views, human-reviewed invoice demonstration | M1 | Workflow/view tests and explicit simulation labels | Implemented; dashboard/review workflow checks passed |
 | M8 Conversion | Seven-step form, secure endpoint, Supabase migration/env docs | M1 | Validation, failures, configuration, spam/rate-limit tests | Implemented; unit/browser checks passed; live Supabase verification open |
 | M9 QA | Static/unit/E2E, responsive screenshot review, a11y/security/performance | M2–M8 | Actual evidence recorded, defects fixed/retested | Local checks passed:34 unit/33 browser; mobile LCP and external/manual gates remain explicit |
-| M10 Readiness | Build, deployment/database/content/gesture guides, limitations | M9 | Reproducible setup and candid final review | Guides/scorecard written; final evidence and commit pending |
+| M10 Readiness | Build, deployment/database/content/gesture guides, limitations | M9 | Reproducible setup and candid final review | Local handoff complete; implementation/lockfile committed a1a0d8a; preview stopped; owner gates remain |
 
 Each milestone follows plan/build/test/inspect/critique/fix/retest. Central integration owns global styles, routes and dependencies. Independent work owns spatial engine, business demos and conversion respectively. Statuses distinguish local verification from external acceptance. No demo performance data counts as measured customer outcomes. Current resume state is in TASKS.md and PROGRESS.md.
