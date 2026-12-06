@@ -6,7 +6,7 @@
 - [x] Lint/typecheck, 22 units, Next/Workers builds, 25 local Workers and 17 live browser checks passed. Six viewport captures actually inspected for both runtimes.
 - [x] Owner authenticated Cloudflare; account dashboard confirmed Free quota. Public URL: https://vardyn-labs.ayusrivastava-dev.workers.dev .
 - [x] Three runtime secrets privately configured and deployed. Live API rejected invalid/cross-origin/media-type/oversized requests with400/403/415/413. Both existing tables passed zero-row read checks; no SQL migration or lead insertion executed.
-- [ ] Push deployment configuration to GitHub and update all handoff records with actual outcomes.
+- [x] Deployment configuration, lockfile and QA evidence pushed to GitHub main as91fe8d0. Handoff records updated; local development server restored.
 
 Latest owner authorization supersedes earlier blanket no-public-deployment scope for this Cloudflare deployment only; purchasing services remains unauthorized.
 
@@ -25,7 +25,7 @@ Handoff updated 2026-12-07 after complete spatial removal. Implemented code and 
 - [x] M7 Aegis: distinct identity, four financial views and a human-reviewed invoice simulation.
 - [x] M8 Live form persistence: owner-provided screenshots show a successful form confirmation and matching database row with submitted fields. One live submission verified; live negative permission/rate-limit checks remain separate.
 - [x] M9 Removal QA: clean install (496 packages / 503 audited, zero reported vulnerabilities), lint/typecheck/build, 22 unit tests and 24 browser tests passed. Two removal tests repeated after strengthening the camera-request assertion. Six-size homepage and mobile navigation screenshots inspected in qa/no-spatial/. No new Lighthouse run.
-- [x] M10 Local handoff: guides, current scope, milestone status and QA records updated. Historical implementation snapshot: a1a0d8a. No public deployment.
+- [x] M10 Handoff: guides, current scope, milestone status and QA records updated. Historical implementation snapshot:a1a0d8a. The Cloudflare deployment above supersedes the original local-only handoff.
 
 ## Exact next actions
 
@@ -35,7 +35,7 @@ Handoff updated 2026-12-07 after complete spatial removal. Implemented code and 
 
 ## External acceptance gates
 
-- [ ] Owner supplies verified contacts/social details and production domain.
+- [ ] Owner supplies verified contacts/social details and, optionally, a custom domain; workers.dev HTTPS origin is already configured.
 - [x] Owner configures Supabase, manually runs setup and verifies a live form submission against its matching saved row (screenshot evidence).
 - [ ] Independently verify live anonymous/authenticated denial and distributed rate-limit behavior.
 - [ ] Owner approves legal text, controller/jurisdiction, retention/deletion and lead follow-up process.

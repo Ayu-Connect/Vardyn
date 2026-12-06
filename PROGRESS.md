@@ -12,6 +12,8 @@ First isolated Workers browser run passed25/25; final production-origin artifact
 
 Four deliberately invalid live API checks returned400/403/415/413 before database access. Zero-row HEAD reads of both existing Supabase tables returned200 without reading personal records. No migration, real lead insertion, data deletion, new Lighthouse/field or traffic-capacity measurement occurred. New live successful submission, negative database ACL/limiter tests, legal/content acceptance and custom domain are separate owner follow-ups. CLI deployment is operational; automatic GitHub Workers Builds is documented but not connected. GitHub recording follows.
 
+Deployment configuration, protected build/deploy wrappers, complete lockfile, guides and QA evidence were committed and pushed to GitHub main as91fe8d0. Normal local development was restored with .env.local unchanged; its generated next-env.d.ts difference remains unstaged. The ignored local .dev.vars intentionally retains disabled QA sentinels. No temporary production QA preview remains running. Final documentation-only handoff recording follows; no application changes require redeployment.
+
 ## Current change — complete spatial feature removal
 
 Owner explicitly requested removal of the spatial experience. Deleted the route, entry links, camera/gesture/WebGL code and dependencies, obsolete public/legal copy and retired tests. The brand sculpture remains a static SVG in src/components/brand-core.tsx. Camera permission is disabled and model/CDN allowances removed from CSP. Supabase, environment values, migrations and business demonstrations are preserved. Existing uncommitted SQL/setup/verification work is retained. Updated engineering scope prevents later restoration from the original master spec.

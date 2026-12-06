@@ -22,6 +22,8 @@ Live origin: https://vardyn-labs.ayusrivastava-dev.workers.dev . Active version 
 
 No new lead was inserted or deleted, no migration executed, no concurrent limiter/negative database ACL test performed, and no new Lighthouse, field or capacity result is claimed. Earlier owner screenshots establish a prior successful save, not a new Cloudflare persistence test. Custom-domain setup, verified contacts, legal/retention/follow-up approval, additional browsers/devices and field performance remain follow-ups. Automatic GitHub Workers Builds is documented, not connected.
 
+Deployment code, lockfile and evidence were committed and pushed as91fe8d0. The normal local development server was restored. Local environment files and generated artifacts remain ignored; the development-generated next-env.d.ts difference is preserved unstaged.
+
 During setup, npm optional-native pruning broke the unit runner twice; a complete isolated lock plus clean install restored it. A first dry-run attempt lost flags through PowerShell/npm and failed on a nonexistent entry point before publishing; direct Node invocation succeeded. No test was suppressed to obtain passes.
 
 ## Prior scope amendment — spatial removal
