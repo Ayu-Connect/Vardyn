@@ -1,0 +1,129 @@
+.approach-story {
+  --story-progress: 1;
+}
+.journey-diagram {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 28px;
+  position: relative;
+  margin: 70px 0 50px;
+  padding: 30px 0;
+}
+.journey-connection {
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  top: 57px;
+  height: 1px;
+  background: #7795ff;
+  transform: scaleX(var(--story-progress));
+  transform-origin: left;
+  opacity: 0.7;
+}
+.journey-node {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  background: #101215;
+  width: fit-content;
+  padding: 0 22px;
+  justify-self: center;
+  text-align: center;
+  will-change: transform;
+}
+.journey-node-symbol {
+  width: 54px;
+  height: 54px;
+  display: grid;
+  place-items: center;
+  background: #101215;
+  border: 1px solid #53617e;
+}
+.journey-node-symbol i {
+  width: 19px;
+  height: 19px;
+  border: 1px solid #7795ff;
+  transform: rotate(45deg);
+}
+.journey-node:nth-child(3) .journey-node-symbol i {
+  border-radius: 50%;
+  transform: none;
+}
+.journey-node:nth-child(4) .journey-node-symbol i {
+  border-width: 3px 1px;
+}
+.journey-node:nth-child(5) .journey-node-symbol i {
+  transform: rotate(0);
+}
+.journey-node > span:not(.journey-node-symbol) {
+  font-size: 0.8rem;
+  color: #e1e5ef;
+}
+.journey-node small {
+  font: 400 0.65rem/1.5 var(--mono);
+  color: var(--muted);
+}
+.approach-line li > div > p {
+  margin-bottom: 0;
+}
+.bd-section {
+  width: min(100% - 96px, 1440px);
+}
+@media (max-width: 950px) {
+  .bd-section {
+    width: calc(100% - 56px);
+  }
+  .journey-diagram {
+    gap: 12px;
+  }
+  .journey-node {
+    padding-inline: 12px;
+  }
+}
+@media (max-width: 640px) {
+  .bd-section {
+    width: calc(100% - 40px);
+  }
+  .journey-diagram {
+    gap: 5px;
+    margin: 30px 0;
+    padding-block: 25px;
+  }
+  .journey-node {
+    padding: 0 4px;
+    gap: 10px;
+  }
+  .journey-node-symbol {
+    height: 34px;
+    width: 34px;
+  }
+  .journey-node-symbol i {
+    height: 12px;
+    width: 12px;
+  }
+  .journey-connection {
+    top: 42px;
+  }
+  .journey-node > span:not(.journey-node-symbol) {
+    font-size: 0.62rem;
+  }
+  .journey-node small {
+    display: none;
+  }
+  .approach-line li > div {
+    grid-column: 2;
+  }
+  .approach-line li > div > p {
+    margin-top: 4px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .journey-node {
+    transform: none !important;
+  }
+  .journey-connection {
+    transform: none;
+  }
+}

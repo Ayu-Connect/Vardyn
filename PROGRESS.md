@@ -1,0 +1,39 @@
+# Progress
+
+## 2026-12-04 — discovery and foundation
+
+Read the full master specification. Repository initially contains only VARDYN_MASTER_SPEC.md and an empty Git history. No existing implementation, package manager lockfile, assets or credentials. Node v22.14.0, npm 11.6.0, Python 3.13 available. npm selected. Browser control and local shell tools available; preview verification not yet executed.
+
+Created repository instructions and milestone plan, then implemented all corporate routes and the interactive feature modules in parallel with disjoint file ownership. Next 16.5 / React 19.3 / R3F 9.8 / MediaPipe 1.3 installed using npm; npm audit reported zero vulnerabilities at installation.
+
+## Foundation and feature integration
+
+M1–M8 code implemented: centralized services/industries, responsive navigation/footer, 18 meaningful routes, original procedural Core and static fallback, unified spatial controls, actual opt-in MediaPipe pipeline, deterministic discovery/simulator, architecture, CRM/workflow/operations/platform prototypes, Aegis dashboard and human-reviewed invoice simulation, seven-step form and secure Supabase-backed endpoint/migration. External credentials remain absent.
+
+Executed lint (clean after correcting anonymous export warning), strict TypeScript and 33 unit tests across five files: passed. Production build passed outside sandbox after an initial sandbox loopback EACCES failure. Browser CUA inspection at desktop and mobile found clipping in the mobile headline and shared glyph style leakage; fixes applied. Also removed duplicated homepage section wrappers, improved contact layout, and repaired cancellation/cursor lifecycle issues. Rebuild and broad E2E/visual/accessibility verification now underway; do not yet consider M9 complete.
+
+Local production preview uses http://127.0.0.1:3000. Official Playwright Chromium installed. Test cases authored in e2e/site.spec.ts, business.spec.ts, conversion.spec.ts and spatial.spec.ts. Next action: run full E2E, inspect screenshots at all six target dimensions, fix observed defects, remeasure and update QA_REPORT.md. Preview processes should be stopped during final teardown.
+
+External configuration required: verified business contact/social details, production domain, Supabase credentials, retention/legal review and real webcam hardware verification. Missing values must not be invented. No deployment authorized.
+
+## 2026-12-06 — resumed final verification
+
+Lint, strict TypeScript, 34 unit tests and production build passed before final dependency cleanup. The preceding full browser run passed31/31 tests, including all18 routes, seven-step validation/review/consent, mocked503/network/201 responses, camera cleanup, synthetic touch and screenshot capture. Screenshots at all six specified sizes and major desktop/mobile sections were actually inspected.
+
+Actual Lighthouse reports are retained in qa/: initial mobile71/96/100/100; responsive-WebGL mobile91/100/100/100; cold font-optimized mobile79/100/100/100 (LCP3.6s, TTFB about2.2s) and desktop79/100/100/100 (LCP0.9s, TBT430ms). These are lab runs, not field guarantees. Font preloading reduced reported text render delay, while the cold request dominated mobile LCP.
+
+Latest source waits for desktop interaction intent before homepage WebGL. Explicit /experience still loads its scene. A single fixed camera status/off bar remains visible while the scene is scrolled. Two new browser tests cover intent loading; expected final browser count33. No performance improvement is claimed before remeasurement.
+
+Removing unused dependency packages exposed npm's optional-native-package lockfile bug: Rolldown Windows metadata was absent even after clean npm ci. Regenerated the lockfile in isolated .dependency-repair/ without node_modules and verified its Windows binding. The first copy attempt failed on PowerShell's empty-JSON-key parser restriction; a Node-based copy succeeded. The current reinstall must finish before tests. No test was suppressed. The repair folder and old lock backup are ignored.
+
+Resume next: finish install, run unit/static/build/browser checks, inspect final screenshots, measure warm mobile/desktop performance, finalize trackers and commit the project/lockfile. Stop preview processes at handoff. External gates are in TASKS.md.
+
+## 2026-12-06 — final local verification completed
+
+The regenerated lockfile installed cleanly:553 packages installed /560 audited, zero reported vulnerabilities. All34 unit tests across five files passed. Lint, strict TypeScript and optimized production build passed. All33 browser tests passed. Five route/navigation/accessibility/responsive tests passed again after the final font-priority adjustment, with explicit console-error collection. The complete33-case report is preserved at qa/e2e-complete-report/index.html.
+
+All six required viewport captures were actually reviewed again, along with contact form and major section evidence. No horizontal overflow, page/console errors or broken same-origin requests were observed in the final site check. Camera/gesture tests use synthetic/mocked inputs; no physical camera success is claimed.
+
+Final Lighthouse12.8.2 results: mobile90/100/100/100, LCP3.3s, TBT180ms, CLS0.001; desktop100/100/100/100, LCP0.7s, TBT0ms, CLS0. Score order is performance/accessibility/best-practices/SEO. Report history is retained. Mobile LCP≤2.5s remains open and field INP is unmeasured; these are not universal performance guarantees.
+
+Implementation and guides are ready for owner review. Remaining gates: live Supabase/RLS/persistence, verified contacts/domain, legal/retention/lead process, physical webcam/touch and additional browser/assistive-technology acceptance, deployed performance and edge controls. No deployment was performed. Current final step is recording the verified snapshot and lockfile in Git, then stopping the preview and marking M10 complete.
