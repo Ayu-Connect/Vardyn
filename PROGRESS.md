@@ -1,5 +1,9 @@
 # Progress
 
+## 2026-12-07 — structured README refresh
+
+Rewrote README.md with a live preview, table of contents, feature and route inventory, stack/architecture overview, fresh-checkout setup, environment table, lead contract, isolated browser QA, guarded Cloudflare publishing, project structure, content-maintenance map and documentation/license links. Retained dated verification limits and the explicit unconnected GitHub auto-deploy status. Checked 25 relative links/images, 12 heading anchors, documented source paths, npm run commands, all seven environment-template variables and code fences; whitespace check passed. Documentation-only change: no application tests rerun, production redeployment or environment changes.
+
 ## 2026-12-07 — Cloudflare Workers deployed and verified
 
 Owner authorized Cloudflare Workers Free deployment, retaining Supabase. Added OpenNext1.20.20/Wrangler4.171, read-only static-assets caching, explicit account origin, Node compatibility and server-only runtime secrets. No R2/KV/D1/Images or paid resources were created. The account dashboard showed the100,000 daily request quota. Public origin: https://vardyn-labs.ayusrivastava-dev.workers.dev . Initial upload d252de4e-5677-4c28-a67f-4c872ac7f227; active version after private secret binding3e6cb682-c670-4303-8367-497376fb8552.
