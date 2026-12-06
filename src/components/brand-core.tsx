@@ -1,11 +1,11 @@
 import { useId } from "react";
 
-/** Original vector projection of the same interlocked frame concept as the 3D Core. */
-export function CoreFallback() {
+/** Original static brand illustration representing connected business systems. */
+export function BrandCore() {
   const id = useId().replaceAll(":", "");
   return (
     <svg
-      className="core-fallback"
+      className="brand-core-svg"
       viewBox="0 0 620 570"
       role="img"
       aria-label="Vardyn Core: interlocking architectural frames representing connected business systems"

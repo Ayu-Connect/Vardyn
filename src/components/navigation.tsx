@@ -90,9 +90,6 @@ export function Navigation() {
           ))}
         </nav>
         <div className="nav-actions">
-          <Link className="experience-link" href="/experience" onClick={close}>
-            <span aria-hidden="true">◈</span> Explore in 3D
-          </Link>
           <Link className="button button-small" href="/contact" onClick={close}>
             Let&apos;s Talk
           </Link>
@@ -162,9 +159,6 @@ export function Navigation() {
               {name}
             </Link>
           ))}
-          <Link href="/experience" onClick={close}>
-            Spatial experience
-          </Link>
           <Link href="/contact" onClick={close}>
             Start a conversation
           </Link>

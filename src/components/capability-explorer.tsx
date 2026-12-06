@@ -72,7 +72,6 @@ export function CapabilityExplorer() {
         <span className="mono">
           Different disciplines. Shared intelligence.
         </span>
-        <Link href="/experience">Enter the spatial ecosystem</Link>
       </div>
     </div>
   );

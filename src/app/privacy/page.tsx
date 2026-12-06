@@ -2,7 +2,7 @@ import { PageIntro } from "@/components/site-shell";
 export const metadata = {
   title: "Privacy",
   description:
-    "Privacy draft describing consultation information, local camera processing and this website’s data handling.",
+    "Privacy draft describing consultation information and this website’s data handling.",
   alternates: { canonical: "/privacy" },
 };
 export default function Privacy() {
@@ -42,20 +42,6 @@ export default function Privacy() {
           current browser session. Contact information and free-text challenges
           are not included in that local draft. Clearing browser session storage
           removes it.
-        </p>
-        <h2>Camera and gesture mode</h2>
-        <p>
-          Camera access is optional and requires explicit permission. MediaPipe
-          processes video frames on your device for hand landmark detection.
-          This implementation does not record, upload or retain camera frames.
-          It stops media tracks when gesture mode is disabled or its component
-          is removed.
-        </p>
-        <p>
-          Activating gesture mode downloads runtime and model assets from
-          jsDelivr and Google Cloud Storage. These providers receive standard
-          network request information such as your IP address. Browser
-          permissions can be revoked in browser settings.
         </p>
         <h2>Security and abuse controls</h2>
         <p>

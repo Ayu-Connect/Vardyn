@@ -13,7 +13,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/company",
     "/insights",
     "/aegis-ai",
-    "/experience",
     "/contact",
     "/privacy",
     "/terms",

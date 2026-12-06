@@ -1,5 +1,7 @@
 # Decisions
 
+- 2026-12-07: Latest owner request overrides the original spatial scope. Remove /experience, gesture/webcam controls, WebGL/Three.js/MediaPipe runtime and dependencies completely. Retain the static SVG brand Core and 17 conventional pages. Disable camera permission, remove model/CDN CSP allowances, preserve Supabase and the original master specification. Older spatial decisions below are superseded historical records.
+
 - 2026-12-04: npm because no package manager exists; Node 22 meets Next requirements. Next App Router and React 19 with R3F 9 compatibility checked against official docs (https://nextjs.org/docs/app/getting-started/installation, https://r3f.docs.pmnd.rs/getting-started/introduction).
 - Keep work local per specification; Sites skill supplies design/preview guidance, no hosted registration/deployment.
 - Use original procedural 3D rather than unavailable proprietary models. No third-party photography needed to communicate the systems brand.

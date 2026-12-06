@@ -3,7 +3,7 @@ import { PageIntro, Conversion } from "@/components/site-shell";
 export const metadata = {
   title: "Research & Development",
   description:
-    "Genuine browser-based experiments in spatial interfaces, gesture interaction and connected business systems.",
+    "Genuine browser-based experiments in workflow automation, financial review and connected business systems.",
   alternates: { canonical: "/labs" },
 };
 export default function Labs() {
@@ -18,47 +18,11 @@ export default function Labs() {
           technology. These experiments are available to try; they are not
           claims of commercial product maturity.
         </p>
-        <Link className="button" href="/experience">
-          Enter the spatial experience
+        <Link className="button" href="/work">
+          Explore the concept demonstrations
         </Link>
       </PageIntro>
       <section className="section container research-list">
-        <article>
-          <span className="eyebrow">
-            SPATIAL INTERFACES / INTERACTIVE PROTOTYPE
-          </span>
-          <h2>Business systems, in another dimension.</h2>
-          <p>
-            Six architectural modules form one connected ecosystem. Select a
-            capability, rotate the Core or move between environments using
-            conventional controls.
-          </p>
-          <p>
-            Question: can spatial relationships help explain a connected
-            business architecture? A text-based capability explorer remains
-            available throughout.
-          </p>
-          <Link className="text-link" href="/experience">
-            Explore the environment
-          </Link>
-        </article>
-        <article>
-          <span className="eyebrow">ON-DEVICE VISION / EXPERIMENTAL INPUT</span>
-          <h2>A gesture, with intention.</h2>
-          <p>
-            Opt-in MediaPipe hand tracking maps a pointer, pinch, swipe, grab
-            and two-hand distance to shared spatial actions. Frames are
-            processed locally without recording.
-          </p>
-          <p>
-            Reliability depends on lighting, browser and hardware. This is
-            experimental input with explicit calibration and conventional
-            controls as the reliable alternative.
-          </p>
-          <Link className="text-link" href="/experience">
-            Try gesture mode
-          </Link>
-        </article>
         <article>
           <span className="eyebrow">
             SYSTEMS MODELING / ILLUSTRATIVE SIMULATION

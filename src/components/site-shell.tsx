@@ -32,7 +32,6 @@ export function Footer() {
             ["Research & development", "/labs"],
             ["Insights", "/insights"],
             ["Company", "/company"],
-            ["Spatial experience", "/experience"],
           ].map(([l, h]) => (
             <Link key={h} href={h}>
               {l}

@@ -1,5 +1,27 @@
 # QA report
 
+## Current scope amendment — spatial removal
+
+Owner removed the spatial/gesture/WebGL feature from scope. Prior spatial tests, screenshots and performance results below are historical evidence, not current features. Current route inventory is 17. The original master specification is preserved with the owner override recorded in AGENTS.md.
+
+## Current removal verification — 2026-12-07
+
+| Check | Actual result |
+|---|---|
+| Fresh install | npm ci --include=optional passed: 496 installed / 503 audited, zero reported vulnerabilities; repaired optional Windows binding metadata |
+| Static checks | Lint, strict TypeScript and optimized production build passed |
+| Unit tests | 3 files / 22 tests passed (business5, lead17); retired spatial/gesture tests deleted with their implementation |
+| Browser suite | 24/24 Chromium tests passed across the 17 remaining routes, navigation, business/Aegis demos, form mocks, accessibility and screenshots |
+| Removal regression | /experience returns404; no sitemap/navigation entries, canvas/video or public spatial copy; camera disabled; no hand model/camera requests; retained SVG and Labs CTA verified |
+| Final targeted retest | Strengthened camera-call assertion; ESLint/typecheck and both removal browser tests passed. Sandbox could not reach existing server; approved local-access rerun passed |
+| Visual inspection | All six homepage sizes listed below and mobile menu actually inspected in qa/no-spatial/; no observed clipping or layout breakage |
+| Database isolation | Disabled service-key sentinels supplied only to QA child process; .env.local and live Supabase data unchanged; no SQL executed or real leads submitted |
+| Performance | No new Lighthouse/field run; historical scores below do not describe this revision |
+
+After deleting two final orphan CSS selectors, the build passed again after clearing the generated .next cache (a sandbox worker-loopback error had been cached). The full suite was repeated successfully: 24/24 in 34.8s. Its temporary server shut down automatically; normal development preview was restored. Earlier screenshot inspection remains applicable: the deleted selectors targeted absent elements.
+
+## Historical verification before removal
+
 Updated 2026-12-06. This report distinguishes actual local evidence from external acceptance. No live customer outcomes, webcam reliability or production measurements are invented.
 
 ## Static checks and reproducible installation
@@ -74,3 +96,11 @@ Camera frames are not uploaded/recorded by this implementation; optional model/r
 ## Recorded handoff
 
 Implementation snapshot a1a0d8a contains the tested source, lockfile and QA evidence. Final tracker status was recorded on2026-12-07 without further application-code changes. The owned preview process was stopped and port3000 was checked to have no listener. Reproduction/setup commands and outstanding owner gates are in README.md and TASKS.md.
+
+## Subsequent SQL-only inspection
+
+Inspected all repository SQL and database call sites. Added the complete manual SQL Editor script 202612070001_leads_sql_editor_setup.sql and its contract/retention guide. No application feature or credential was changed. The owner reports project/environment/SQL connectivity working; the agent did not independently verify live database objects. Targeted existing lead tests:2 files,17 tests passed. SQL execution, PostgreSQL concurrency and live ACL/RLS checks were NOT performed, as requested. Existing records and the original migration were not modified. The setup transaction contains no record deletion or test inserts and does not call the limiter. No new production success is claimed.
+
+## Subsequent owner-verified live submission
+
+Owner-provided screenshots show a successful website submission and a database SELECT returning the matching reference identifier with the submitted form fields. One real end-to-end persistence test is now verified from that evidence. No personal values or screenshots are retained in the repository. This is not a load test or evidence of anonymous-access denial, exhaustive schema validation, or distributed/concurrent rate-limit enforcement. No additional SQL, credential inspection, or automatic submissions were performed by the agent.

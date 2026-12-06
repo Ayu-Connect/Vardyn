@@ -45,13 +45,6 @@ export default function Terms() {
           constitute tax, legal, investment or regulated accounting advice.
           Scope and professional responsibilities must be agreed separately.
         </p>
-        <h2>Optional spatial and camera features</h2>
-        <p>
-          Spatial interaction and hand tracking are experimental enhancements.
-          Hardware, lighting and browser support affect reliability. Standard
-          navigation remains available. You can stop the camera at any time; no
-          essential service requires its use.
-        </p>
         <h2>Consultation requests</h2>
         <p>
           A submission is not a contract or confirmation of project
@@ -69,8 +62,8 @@ export default function Terms() {
         </p>
         <h2>Availability and third parties</h2>
         <p>
-          The website may be updated or unavailable. Optional features depend on
-          browser capabilities and third-party runtime/model delivery. The
+          The website may be updated or unavailable. Interactive demonstrations
+          depend on browser capabilities. The
           business owner must review any legally appropriate limitations and
           remedies before publication.
         </p>

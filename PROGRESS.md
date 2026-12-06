@@ -1,5 +1,15 @@
 # Progress
 
+## Current change — complete spatial feature removal
+
+Owner explicitly requested removal of the spatial experience. Deleted the route, entry links, camera/gesture/WebGL code and dependencies, obsolete public/legal copy and retired tests. The brand sculpture remains a static SVG in src/components/brand-core.tsx. Camera permission is disabled and model/CDN allowances removed from CSP. Supabase, environment values, migrations and business demonstrations are preserved. Existing uncommitted SQL/setup/verification work is retained. Updated engineering scope prevents later restoration from the original master spec.
+
+Regenerated the lockfile in isolation after npm pruning dropped the optional Windows Rolldown binding. A fresh install succeeded: 496 packages installed / 503 audited, zero reported vulnerabilities. Lint, strict TypeScript, 22 unit tests and the production build passed; 17 product/legal routes remain. All 24 Chromium browser tests passed. Strengthened the camera-call assertion, then repeated lint/typecheck and both removal tests successfully. The sandbox could not reach the existing QA server for the final rerun; the approved local-access rerun passed.
+
+Actually inspected homepage screenshots at 1920×1080, 1440×900, 1280×720, 768×1024, 390×844 and 360×800, plus mobile navigation. No clipping or broken layout observed in these captures; evidence is in qa/no-spatial/. Browser checks verified /experience returns 404, sitemap/navigation removal, no camera/model requests, and retained route/demo/form behavior. QA used child-process disabled service credentials, not the owner's live database. No SQL executed, no real lead submitted, no new performance measurement or public deployment. All records below this section are historical.
+
+Final cleanup also removed two orphan mobile CSS selectors. A sandbox build failed on worker loopback and the next unrestricted attempt reused that cached error. Clearing only the verified .next cache followed by an unrestricted build succeeded. Repeated the full browser suite: 24/24 passed in 34.8s after this cleanup. The temporary isolated QA server stopped automatically; the owner's normal development server was restored with .env.local loading. Older QA/performance records below remain historical.
+
 ## 2026-12-04 — discovery and foundation
 
 Read the full master specification. Repository initially contains only VARDYN_MASTER_SPEC.md and an empty Git history. No existing implementation, package manager lockfile, assets or credentials. Node v22.14.0, npm 11.6.0, Python 3.13 available. npm selected. Browser control and local shell tools available; preview verification not yet executed.
@@ -43,3 +53,11 @@ Implementation and guides are ready for owner review. Remaining gates: live Supa
 Implementation, package-lock.json, engineering instructions, guides, screenshots and test/performance evidence were committed as a1a0d8a. The staged authored-source whitespace check passed; the original master specification and generated QA artifacts were preserved. No environment secrets or temporary dependency-repair files were staged. The owned production preview was stopped and port3000 was verified to have no listener.
 
 M10 local handoff is complete. M5 physical gesture acceptance and M8 live storage acceptance remain explicitly open, along with the manual/deployment and mobile LCP items in TASKS.md. Resume from those actual gates, not from initial scaffolding. Documentation-only final status recording follows the implementation commit; no application code changed after its successful verification.
+
+## Database script inspection — 2026-12-07
+
+Owner reports an active Supabase project, configured environment and a successful SQL Editor test. No credentials were read and no live catalog was accessed. Repository-wide SQL/database-call inspection found one existing migration, 202612040001_consultation_leads.sql. Traced the contact form, validation, handler, RPC and JSONB insert. Added complete manual SQL Editor setup 202612070001_leads_sql_editor_setup.sql, preserving the original migration and all application code. It supplies compatibility guards, constraints/indexes, RLS, schema/table/function ACLs and an atomic five-per15-minute limiter. This variant performs no automatic bucket deletion; retention difference is documented. Seventeen existing lead unit tests passed. SQL was reviewed but NOT executed; live schema/ACL/persistence acceptance remains unverified by the agent. See docs/database-inspection.md.
+
+## Owner-provided live persistence evidence
+
+Subsequent screenshots show SQL Editor setup success, the actual website's received-request confirmation, and a database SELECT result containing the matching row identifier and submitted fields. This verifies one live website-to-API-to-Supabase save based on owner-provided evidence. The agent did not execute SQL or submit data. No personal values, row identifiers, screenshots or credentials were copied into repository records. Live negative RLS/ACL, distributed limiter/concurrency and production-scale tests remain open; this successful insert does not establish those controls.

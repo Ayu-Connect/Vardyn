@@ -15,7 +15,6 @@ const routes = [
   "/company",
   "/insights",
   "/aegis-ai",
-  "/experience",
   "/contact",
   "/privacy",
   "/terms",
@@ -105,7 +104,7 @@ test("homepage and key routes have no serious automated accessibility findings",
   page,
 }, testInfo) => {
   const results = [];
-  for (const path of ["/", "/contact", "/aegis-ai", "/experience"]) {
+  for (const path of ["/", "/contact", "/aegis-ai"]) {
     await page.goto(path);
     const audit = await new AxeBuilder({ page })
       .withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"])
@@ -149,7 +148,7 @@ test("six responsive viewports and key sections have no horizontal overflow or c
     await page.goto("/");
     await page.evaluate(() => document.fonts.ready);
     await expect(page.locator("h1")).toBeVisible();
-    await page.screenshot({ path: `qa/home-${width}x${height}.png` });
+    await page.screenshot({ path: `qa/no-spatial/home-${width}x${height}.png` });
     const overflow = await page.evaluate(() => ({
       scroll: document.documentElement.scrollWidth,
       client: document.documentElement.clientWidth,
@@ -172,16 +171,16 @@ test("six responsive viewports and key sections have no horizontal overflow or c
     await page
       .locator(selector)
       .screenshot({
-        path: `qa/mobile-${label}.png`,
+        path: `qa/no-spatial/mobile-${label}.png`,
         style: ".site-header,.skip-link{visibility:hidden!important}",
       });
   }
   await page.getByRole("button", { name: "Open navigation menu" }).click();
-  await page.screenshot({ path: "qa/mobile-menu.png" });
+  await page.screenshot({ path: "qa/no-spatial/mobile-menu.png" });
   await page.keyboard.press("Escape");
-  for (const path of ["/contact", "/capabilities/engineering", "/experience"]) {
+  for (const path of ["/contact", "/capabilities/engineering"]) {
     await page.goto(path);
-    await page.screenshot({ path: `qa/mobile-${path.split("/").pop()}.png` });
+    await page.screenshot({ path: `qa/no-spatial/mobile-${path.split("/").pop()}.png` });
     expect(
       await page.evaluate(
         () =>

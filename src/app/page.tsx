@@ -3,7 +3,7 @@ import { capabilities, industries } from "@/content/site";
 import { ApproachTimeline } from "@/components/approach-timeline";
 import { Conversion } from "@/components/site-shell";
 import { CapabilityExplorer } from "@/components/capability-explorer";
-import { CoreVisual } from "@/components/spatial/core-visual";
+import { BrandCore } from "@/components/brand-core";
 import {
   Discovery,
   TransformationSimulator,
@@ -44,7 +44,7 @@ export default function Home() {
             </div>
           </div>
           <div className="hero-object">
-            <CoreVisual />
+            <div className="brand-core"><BrandCore /></div>
             <div className="object-caption">
               <span className="caption-cross" aria-hidden="true">
                 +
@@ -204,8 +204,8 @@ export default function Home() {
           <span className="eyebrow">VARDYN LABS / R&D</span>
           <h2>Exploring what comes next.</h2>
           <p>
-            Spatial interfaces. Gesture navigation. Connected business systems.
-            Experiments you can experience.
+            Connected business systems. Transparent automation. Financial
+            workflows with human oversight. Experiments you can explore.
           </p>
           <Link className="button button-outline" href="/labs">
             Inside the lab
